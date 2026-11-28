@@ -49,14 +49,6 @@ class Rule010FunksjonTest : BehaviorSpec({
                 "correct skjema 0X, correct funksjon from list",
                 kostraRecordsInTest("0X", " ", "100")
             ),
-        ),
-    )
-
-    include(
-        "Content causing warning",
-        KostraTestFactory.validationRuleNoArgsTest(
-            sut = Rule010Funksjon(funksjonList = listOf("100", "400")),
-            expectedSeverity = Severity.WARNING,
             ForAllRowItem(
                 "wrong skjema",
                 kostraRecordsInTest("0B", "1","999")
@@ -64,7 +56,8 @@ class Rule010FunksjonTest : BehaviorSpec({
             ForAllRowItem(
                 "correct skjema, wrong funksjon, '999'",
                 kostraRecordsInTest("0A", "1", "999"),
-                expectedErrorMessage = "Fant ugyldig funksjon '999'. Korrigér funksjon til en av '100, 400'"
+                expectedErrorMessage = "Fant ugyldig funksjon '999'. Korrigér funksjon til en av '100, 400'",
+                expectedSeverity = Severity.WARNING,
             ),
             ForAllRowItem(
                 "correct skjema, correct funksjon from list",

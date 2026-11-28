@@ -49,14 +49,6 @@ class Rule012ArtTest : BehaviorSpec({
                 "correct skjema 0X, correct art from list",
                 kostraRecordsInTest("0X", " ", "100")
             ),
-        ),
-    )
-
-    include(
-        "Content causing warning",
-        KostraTestFactory.validationRuleNoArgsTest(
-            sut = Rule012Art(artList = listOf("100", "400")),
-            expectedSeverity = Severity.WARNING,
             ForAllRowItem(
                 "wrong skjema",
                 kostraRecordsInTest("0B", "1","999")
@@ -64,7 +56,8 @@ class Rule012ArtTest : BehaviorSpec({
             ForAllRowItem(
                 "correct skjema, wrong art, '999'",
                 kostraRecordsInTest("0A", "1", "999"),
-                expectedErrorMessage = "Fant ugyldig art '999'. Korrigér art til en av '100, 400'"
+                expectedErrorMessage = "Fant ugyldig art '999'. Korrigér art til en av '100, 400'",
+                expectedSeverity = Severity.WARNING,
             ),
             ForAllRowItem(
                 "correct skjema, correct art from list",

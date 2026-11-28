@@ -57,7 +57,7 @@ class Rule215InterneOverforingerKalkulatoriskeUtgifterOgInntekterTest :
                         kostraRecordInTest("0F", "41", "390", 0),
                         kostraRecordInTest("0F", "45", "790", -1000)
                     ),
-                    expectedErrorMessage = "Korrigér i fila slik at differansen (1000) mellom " +
+                    expectedErrorMessage = "Korrigér i fila slik at differansen (-1000) mellom " +
                             "kalkulatoriske utgifter (0) og inntekter " +
                             "(-1000) ved kommunal tjenesteytelse stemmer overens " +
                             "(margin på +/- 30')"
@@ -69,8 +69,8 @@ class Rule215InterneOverforingerKalkulatoriskeUtgifterOgInntekterTest :
                         kostraRecordInTest("0F", "45", "790", 0)
                     ),
                     expectedErrorMessage = "Korrigér i fila slik at differansen (1000) mellom " +
-                            "kalkulatoriske utgifter (0) og inntekter " +
-                            "(-1000) ved kommunal tjenesteytelse stemmer overens " +
+                            "kalkulatoriske utgifter (1000) og inntekter " +
+                            "(0) ved kommunal tjenesteytelse stemmer overens " +
                             "(margin på +/- 30')"
                 ),
                 ForAllRowItem(

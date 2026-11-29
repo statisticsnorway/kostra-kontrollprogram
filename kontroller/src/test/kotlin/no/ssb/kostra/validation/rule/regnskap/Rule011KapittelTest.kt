@@ -36,14 +36,6 @@ class Rule011KapittelTest : BehaviorSpec({
                 "correct skjema, correct kapittel from list",
                 kostraRecordsInTest("0B", " ", "100")
             ),
-        ),
-    )
-
-    include(
-        "Content causing warning",
-        KostraTestFactory.validationRuleNoArgsTest(
-            sut = Rule011Kapittel(kapittelList = listOf("100", "400")),
-            expectedSeverity = Severity.WARNING,
             ForAllRowItem(
                 "wrong skjema",
                 kostraRecordsInTest("0A", "1","999")
@@ -51,7 +43,8 @@ class Rule011KapittelTest : BehaviorSpec({
             ForAllRowItem(
                 "correct skjema, wrong kapittel, '999'",
                 kostraRecordsInTest("0B", "1", "999"),
-                expectedErrorMessage = "Fant ugyldig kapittel '999'. Korrigér kapittel til en av '100, 400'"
+                expectedErrorMessage = "Fant ugyldig kapittel '999'. Korrigér kapittel til en av '100, 400'",
+                expectedSeverity = Severity.WARNING,
             ),
             ForAllRowItem(
                 "correct skjema, correct kapittel from list",

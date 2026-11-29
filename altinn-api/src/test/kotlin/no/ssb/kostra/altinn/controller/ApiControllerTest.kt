@@ -1,8 +1,6 @@
 package no.ssb.kostra.altinn.controller
 
 import io.kotest.core.spec.style.BehaviorSpec
-import io.kotest.data.forAll
-import io.kotest.data.row
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import no.ssb.kostra.altinn.model.AltinnRequest
@@ -24,24 +22,29 @@ class ApiControllerTest : BehaviorSpec({
     }
 
     Given("kontrollerAltinnSkjema") {
+        data class Case(
+            val description: String,
+            val data: String,
+            val expectedSeverity: Severity
+        )
 
-        forAll(
-            row(
+        listOf(
+            Case(
                 "valid request, valid data OK",
                 "03030   1   1   1   1   1   1   1   1   1   1   1   1   1   1",
                 Severity.OK
             ),
-            row(
+            Case(
                 "valid request, valid data with errors",
                 "XXXXX                                                        ",
                 Severity.ERROR
             ),
-            row(
+            Case(
                 "valid request, invalid data",
                 "FATAL",
                 Severity.FATAL
             )
-        ) { description, data, expectedSeverity ->
+        ).forEach { (description, data, expectedSeverity) ->
             val base64encodedData = Base64
                 .getEncoder()
                 .encodeToString(

@@ -2,8 +2,6 @@ package no.ssb.kostra.web.controller
 
 import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import io.kotest.core.spec.style.BehaviorSpec
-import io.kotest.data.forAll
-import io.kotest.data.row
 import io.micronaut.http.multipart.StreamingFileUpload
 import io.micronaut.validation.validator.Validator
 import io.mockk.every
@@ -41,10 +39,10 @@ class ApiControllerTest : BehaviorSpec({
 
     Given("kontrollerSkjema") {
 
-        forAll(
-            row("valid file stream", true),
-            row("invalid file stream", false)
-        ) { description, isValidFileStream ->
+        listOf(
+            "valid file stream" to true,
+            "invalid file stream" to false
+        ).forEach { (description, isValidFileStream) ->
             When(description) {
 
                 every { file.transferTo(any<OutputStream>()) } answers {

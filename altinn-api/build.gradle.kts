@@ -38,14 +38,9 @@ dependencies {
 micronaut {
     version = libs.versions.micronaut.platform.version
     runtime("netty")
-    testRuntime("kotest5")
+    testRuntime("kotest6")
     processing {
         incremental(true)
         annotations("no.ssb.kostra.*")
     }
-}
-
-tasks.test {
-    @Suppress("UNNECESSARY_SAFE_CALL")
-    jvmArgs?.add("-Dkotest.framework.config.fqn=no.ssb.kostra.altinn.ProjectConfig")
 }

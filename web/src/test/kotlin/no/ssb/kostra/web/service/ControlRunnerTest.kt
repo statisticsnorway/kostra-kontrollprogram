@@ -5,14 +5,25 @@ import io.kotest.core.spec.style.BehaviorSpec
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.ints.shouldBeGreaterThan
 import io.kotest.matchers.shouldBe
-import io.micronaut.test.extensions.kotest5.annotation.MicronautTest
+import io.micronaut.context.ApplicationContext
 import no.ssb.kostra.validation.report.Severity
 import no.ssb.kostra.web.viewmodel.KostraFormVm
 
-@MicronautTest
-class ControlRunnerTest(
-    sut: ControlRunner,
-) : BehaviorSpec({
+class ControlRunnerTest : BehaviorSpec() {
+
+    private lateinit var context: ApplicationContext
+    private lateinit var sut: ControlRunner
+
+    init {
+        beforeSpec {
+            context = ApplicationContext.run()
+            sut = context.getBean(ControlRunner::class.java)
+        }
+
+        afterSpec {
+            context.close()
+        }
+
         Given("request with non-fatal error") {
             val kostraForm =
                 KostraFormVm(
@@ -51,7 +62,8 @@ class ControlRunnerTest(
                 }
             }
         }
-    }) {
+    }
+
     companion object {
         private val PLAIN_TEXT =
             """

@@ -2,8 +2,6 @@ package no.ssb.kostra.web.extension
 
 import io.kotest.assertions.assertSoftly
 import io.kotest.core.spec.style.BehaviorSpec
-import io.kotest.data.forAll
-import io.kotest.data.row
 import io.kotest.matchers.shouldBe
 import no.ssb.kostra.web.extensions.NAME_FALLBACK_VALUE
 import no.ssb.kostra.web.extensions.QUARTER_FALLBACK_VALUE
@@ -15,38 +13,30 @@ class MappingToConsoleAppExtensionsKtTest :
     BehaviorSpec({
 
         Given("minimal KostraFormVm instance") {
-            forAll(
-                row(
+            listOf(
                     KostraFormVm(
                         skjema = "0A",
                         aar = Year.now().value,
                         region = "123456",
                     ),
-                ),
-                row(
                     KostraFormVm(
                         skjema = "0A",
                         aar = Year.now().value,
                         region = "123456",
                         orgnrForetak = "",
                     ),
-                ),
-                row(
                     KostraFormVm(
                         skjema = "0A",
                         aar = Year.now().value,
                         region = "123456",
                         navn = "~navn~",
                     ),
-                ),
-                row(
                     KostraFormVm(
                         skjema = "0AK1",
                         aar = Year.now().value,
                         region = "123456",
                     ),
-                ),
-            ) { sut ->
+            ).forEach { sut ->
                 When("toKostraArguments $sut") {
                     val arguments = sut.toKostraArguments("".byteInputStream(), null)
 

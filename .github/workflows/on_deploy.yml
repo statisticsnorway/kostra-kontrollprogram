@@ -57,7 +57,7 @@ jobs:
 
       - name: Build Docker image Kostra Kontrollprogram Web
         id: docker-build-web
-        uses: nais/docker-build-push@bfbdd06e303c63a7d697da6f391ffc6b81f60db2
+        uses: nais/docker-build-push@3e42fae6ac1ea2bd479af6e343f711cc0a47f6ef
         with:
           team: dftjen
           docker_context: ./web
@@ -79,7 +79,7 @@ jobs:
 
       - name: Build Docker image Kostra Kontrollprogram Altinn API
         id: docker-build-altinn-api
-        uses: nais/docker-build-push@bfbdd06e303c63a7d697da6f391ffc6b81f60db2
+        uses: nais/docker-build-push@3e42fae6ac1ea2bd479af6e343f711cc0a47f6ef
         with:
           team: dftjen
           docker_context: ./altinn-api

@@ -58,21 +58,21 @@ class Rule035KombinasjonDriftKontoklasseArtTest : BehaviorSpec({
             ForAllRowItem(
                 "all conditions match",
                 kostraRecordsInTest(1, 100, 520, 1),
-                expectedErrorMessage = "Art (520) er kun gyldig i driftsregnskapet mot funksjonene 281,  325 og 701. " +
-                        "Artene 520 Utlån og 920 Mottatte avdrag på utlån er kun gyldig i driftsregnskapet " +
-                        "for funksjonene 281 Mottatte avdrag på sosiale utlån, 325 Næringsutlån og " +
-                        "701 Tilrettelegging, støttefunksjoner og finansieringsbistand for næringslivet, " +
-                        "som har blitt finansiert av driftsinntekter. " +
+                expectedErrorMessage = "Art (520) er kun logisk i driftsregnskapet i kombinasjon med gitte funksjoner. " +
+                        "Art 520 Utlån – kun logisk i drift for sosiale utlån, (funksjon 281) og næringsutlån (funksjonene 325 og 701) " +
+                        " som finansieres av driftsinntekter. " +
+                        "Art 920 Mottatte avdrag på utlån – kun logisk i drift for mottatte avdrag på " +
+                        "sosiale utlån (funksjon 281) og næringsutlån (funksjonene 325 og 701) som har blitt finansiert av driftsinntekter. " +
                         "Fant art (520), funksjon (100).",
             ),
             ForAllRowItem(
                 "all conditions match",
                 kostraRecordsInTest(1, 100, 920, 1),
-                expectedErrorMessage = "Art (920) er kun gyldig i driftsregnskapet mot funksjonene 281,  325 og 701. " +
-                        "Artene 520 Utlån og 920 Mottatte avdrag på utlån er kun gyldig i driftsregnskapet " +
-                        "for funksjonene 281 Mottatte avdrag på sosiale utlån, 325 Næringsutlån og " +
-                        "701 Tilrettelegging, støttefunksjoner og finansieringsbistand for næringslivet, " +
-                        "som har blitt finansiert av driftsinntekter. " +
+                expectedErrorMessage = "Art (920) er kun logisk i driftsregnskapet i kombinasjon med gitte funksjoner. " +
+                        "Art 520 Utlån – kun logisk i drift for sosiale utlån, (funksjon 281) og næringsutlån (funksjonene 325 og 701) " +
+                        " som finansieres av driftsinntekter. " +
+                        "Art 920 Mottatte avdrag på utlån – kun logisk i drift for mottatte avdrag på " +
+                        "sosiale utlån (funksjon 281) og næringsutlån (funksjonene 325 og 701) som har blitt finansiert av driftsinntekter. " +
                         "Fant art (920), funksjon (100).",
             ),
         )

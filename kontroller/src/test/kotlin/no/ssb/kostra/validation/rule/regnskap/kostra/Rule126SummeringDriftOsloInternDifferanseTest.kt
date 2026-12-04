@@ -17,57 +17,57 @@ class Rule126SummeringDriftOsloInternDifferanseTest :
                 ForAllRowItem(
                     "All good",
                     listOf(
-                        kostraRecordInTest("030101", "0A", 1, 298, 100),
-                        kostraRecordInTest("030101", "0A", 1, 798, -100),
+                        kostraRecordInTest("030100", "0A", 1, 298, 100),
+                        kostraRecordInTest("030100", "0A", 1, 798, -100),
                     ),
                 ),
                 ForAllRowItem(
-                    "region is not Oslo, isOsloBydel is false",
+                    "region is not Oslo, isOslo is false",
                     listOf(
                         kostraRecordInTest("XXXXXX", "0A", 1, 298, 100),
                         kostraRecordInTest("XXXXXX", "0A", 1, 798, -100),
                     ),
                 ),
                 ForAllRowItem(
-                    "skjema not in 0A or 0M, isOsloBydel is false",
+                    "skjema not in 0A or 0M, isOslo is false",
                     listOf(
-                        kostraRecordInTest("030101", "XX", 1, 298, 100),
-                        kostraRecordInTest("030101", "XX", 1, 798, -100),
+                        kostraRecordInTest("030100", "XX", 1, 298, 100),
+                        kostraRecordInTest("030100", "XX", 1, 798, -100),
                     ),
                 ),
                 ForAllRowItem(
                     "kontoklasse is not drift",
                     listOf(
-                        kostraRecordInTest("030101", "0A", 0, 298, 100),
-                        kostraRecordInTest("030101", "0A", 0, 798, -100),
+                        kostraRecordInTest("030100", "0A", 0, 298, 100),
+                        kostraRecordInTest("030100", "0A", 0, 798, -100),
                     ),
                 ),
                 ForAllRowItem(
                     "art not in 298 or 798",
                     listOf(
-                        kostraRecordInTest("030101", "0A", 1, 100, 100),
-                        kostraRecordInTest("030101", "0A", 1, 100, -100),
+                        kostraRecordInTest("030100", "0A", 1, 100, 100),
+                        kostraRecordInTest("030100", "0A", 1, 100, -100),
                     ),
                 ),
                 ForAllRowItem(
                     "sum of belop is -10",
                     listOf(
-                        kostraRecordInTest("030101", "0A", 1, 298, 100),
-                        kostraRecordInTest("030101", "0A", 1, 798, -110),
+                        kostraRecordInTest("030100", "0A", 1, 298, 100),
+                        kostraRecordInTest("030100", "0A", 1, 798, -110),
                     ),
                 ),
                 ForAllRowItem(
                     "sum of belop is 10",
                     listOf(
-                        kostraRecordInTest("030101", "0A", 1, 298, 110),
-                        kostraRecordInTest("030101", "0A", 1, 798, -100),
+                        kostraRecordInTest("030100", "0A", 1, 298, 110),
+                        kostraRecordInTest("030100", "0A", 1, 798, -100),
                     ),
                 ),
                 ForAllRowItem(
                     "sum of belop is -11",
                     listOf(
-                        kostraRecordInTest("030101", "0A", 1, 298, 100),
-                        kostraRecordInTest("030101", "0A", 1, 798, -111),
+                        kostraRecordInTest("030100", "0A", 1, 298, 100),
+                        kostraRecordInTest("030100", "0A", 1, 798, -111),
                     ),
                     expectedErrorMessage =
                         "Korrigér differansen (-11) mellom sum over alle funksjoner for art " +
@@ -76,8 +76,8 @@ class Rule126SummeringDriftOsloInternDifferanseTest :
                 ForAllRowItem(
                     "sum of belop is 11",
                     listOf(
-                        kostraRecordInTest("030101", "0A", 1, 298, 111),
-                        kostraRecordInTest("030101", "0A", 1, 798, -100),
+                        kostraRecordInTest("030100", "0A", 1, 298, 111),
+                        kostraRecordInTest("030100", "0A", 1, 798, -100),
                     ),
                     expectedErrorMessage =
                         "Korrigér differansen (11) mellom sum over alle funksjoner for art " +

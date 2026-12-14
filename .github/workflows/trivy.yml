@@ -28,18 +28,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  trivy-backend:
-    name: Trivy Vulnerability Scan – Backend
+  trivy-fs-scan:
+    name: Trivy Filesystem Vulnerability Scan
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      security-events: write
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
-      - name: Fail build on Critical/High Vulnerabilities (backend)
+      - name: Scan filesystem for Critical/High vulnerabilities
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           scan-type: 'fs'
@@ -49,7 +48,6 @@ jobs:
           severity: 'CRITICAL,HIGH'
           ignore-unfixed: true
           exit-code: 1
-          skip-dirs: 'frontend,clients'
 
   # The fs scan above does not see OS packages in the runtime image (e.g. libbrotli1 in distroless).
   # Scan the pinned base image from each app Dockerfile so those CVEs show up here, not only in NAIS Console.

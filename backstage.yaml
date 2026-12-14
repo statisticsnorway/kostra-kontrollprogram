@@ -1,0 +1,77 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: kostra-kontrollprogram
+  title: Kostra Kontrollprogram
+  description: |
+    Data validation of submissions in Kostra.
+  tags:
+    - kostra
+    - kontrollprogram
+  annotations:
+    github.com/project-slug: statisticsnorway/kostra-kontrollprogram
+  links:
+    - url: https://github.com/statisticsnorway/dftjen-github-reports/blob/reports/reports/kostra_report.md
+      title: Vulnerability report
+      icon: dashboard
+spec:
+  type: service
+  system: Kostra-reporting
+  owner: dftjen-developers
+  domain: Datafangst
+  lifecycle: production
+  providesApis:
+    - kostra-kontrollprogram-web-api
+    - kostra-kontrollprogram-altinn-api
+  providesApps:
+    - kostra-kontrollprogram-web
+    - kostra-kontrollprogram-konsoll
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: kostra-kontrollprogram-web-api
+spec:
+  title: Kostra Kontrollprogram Web API
+  type: openapi
+  system: Kostra-reporting
+  owner: dftjen-developers
+  domain: Datafangst
+  lifecycle: production
+  description: |
+    API for data validation of submissions in Kostra.
+  tags:
+    - kostra
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: kostra-kontrollprogram-web
+spec:
+  title: Kostra Kontrollprogram Web Site
+  type: website
+  system: Kostra-reporting
+  owner: dftjen-developers
+  domain: Datafangst
+  lifecycle: production
+  description: |
+    Website for data validation of submissions in Kostra.
+  tags:
+    - kostra
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: kostra-kontrollprogram-altinn-api
+spec:
+  title: Kostra Kontrollprogram Altinn API
+  type: openapi
+  system: Kostra-reporting
+  owner: dftjen-developers
+  domain: Datafangst
+  lifecycle: production
+  description: |
+    API for data validation of submissions in Kostra on altinn.no.
+  tags:
+    - altinn
+

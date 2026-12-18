@@ -44,3 +44,14 @@ micronaut {
         annotations("no.ssb.kostra.*")
     }
 }
+
+tasks.shadowJar {
+    archiveBaseName.set("kostra-kontrollprogram-altinn-api")
+    archiveClassifier.set("all")
+    archiveVersion.set("")
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+}
+
+tasks.build {
+    dependsOn(tasks.shadowJar)
+}

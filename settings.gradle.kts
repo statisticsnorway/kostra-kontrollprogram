@@ -8,7 +8,7 @@ include("cli")
 
 include("kontroller")
 
-include("web-api")
+include("web")
 
 include("web-frontend")
 

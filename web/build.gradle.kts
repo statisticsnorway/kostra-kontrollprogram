@@ -56,6 +56,10 @@ tasks.shadowJar {
     duplicatesStrategy = DuplicatesStrategy.INCLUDE
 }
 
+tasks.build {
+    dependsOn(tasks.shadowJar)
+}
+
 tasks.register<Copy>("processFrontendResources") {
     val backendTargetDir = project.layout.buildDirectory.dir("resources/main/static")
     val frontendBuildDir =

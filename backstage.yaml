@@ -23,9 +23,6 @@ spec:
   providesApis:
     - kostra-kontrollprogram-web-api
     - kostra-kontrollprogram-altinn-api
-  providesApps:
-    - kostra-kontrollprogram-web
-    - kostra-kontrollprogram-konsoll
 ---
 apiVersion: backstage.io/v1alpha1
 kind: API
@@ -34,6 +31,7 @@ metadata:
 spec:
   title: Kostra Kontrollprogram Web API
   type: openapi
+  definition: OpenAPI based REST API for data validation of submissions in Kostra.
   system: Kostra-reporting
   owner: dftjen-developers
   domain: Datafangst
@@ -47,6 +45,8 @@ apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
   name: kostra-kontrollprogram-web
+  consumesApis:
+    - kostra-kontrollprogram-web-api
 spec:
   title: Kostra Kontrollprogram Web Site
   type: website
@@ -66,6 +66,7 @@ metadata:
 spec:
   title: Kostra Kontrollprogram Altinn API
   type: openapi
+  definition: OpenAPI based REST API for data validation of submissions in Kostra.
   system: Kostra-reporting
   owner: dftjen-developers
   domain: Datafangst

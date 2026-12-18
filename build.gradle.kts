@@ -11,7 +11,7 @@ plugins {
 }
 
 dependencies {
-    implementation(project(":kostra-kontroller"))
+    implementation(project(":kontroller"))
     implementation(libs.jackson.dataformat.yaml)
 
     compileOnly(libs.micronaut.serde.jackson)
@@ -22,7 +22,7 @@ dependencies {
 sonarqube {
     properties {
         property("sonar.organization", "statisticsnorway")
-        property("sonar.projectKey", "statisticsnorway_kostra-kontrollprogram-parent")
+        property("sonar.projectKey", "statisticsnorway_kostra-kontrollprogram")
         property("sonar.host.url", "https://sonarcloud.io")
         property(
             "sonar.exclusions",

@@ -24,7 +24,7 @@ dependencies {
     implementation(libs.micronaut.security.jwt)
     implementation(libs.swagger.annotations)
 
-    implementation(project(":kostra-kontroller"))
+    implementation(project(":kontroller"))
 
     runtimeOnly("org.yaml:snakeyaml")
     runtimeOnly("io.micronaut:micronaut-jackson-databind")
@@ -43,4 +43,15 @@ micronaut {
         incremental(true)
         annotations("no.ssb.kostra.*")
     }
+}
+
+tasks.shadowJar {
+    archiveBaseName.set("kostra-kontrollprogram-altinn-api")
+    archiveClassifier.set("all")
+    archiveVersion.set("")
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+}
+
+tasks.build {
+    dependsOn(tasks.shadowJar)
 }

@@ -4,36 +4,8 @@ on:
   pull_request:
 
 jobs:
-  detect-changes:
-    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
-    name:  Detect changes
-    runs-on: ubuntu-latest
-    outputs:
-      needs_deploy: ${{ steps.filter.outputs.code_changed }}
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          fetch-depth: 0
-
-      - name: Detect changed paths
-        id: filter
-        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
-        with:
-          filters: |
-            code_changed:
-              - 'altinn-api/**'
-              - 'konsoll/**'
-              - 'kontroller/**'
-              - 'web/**'
-              - 'web-frontend/**'
-
   build:
-    needs: detect-changes
-    if: ${{ needs.changes.outputs.needs_deploy == 'true' }}
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
     name: Build
     runs-on: ubuntu-latest
     permissions:
@@ -52,18 +24,11 @@ jobs:
         with:
           java-version: '25'
           distribution: 'temurin'
-
-      - name: Set up PR caching for Gradle and Maven
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-            ~/.m2/repository
-          key: gradle-pr-${{ github.event.pull_request.number }}-${{ hashFiles('**/*.gradle*', '**/gradle/libs.versions.toml', '**/gradle-wrapper.properties') }}
-          restore-keys: |
-            gradle-pr-${{ github.event.pull_request.number }}-
-            gradle-main-
+          cache: 'gradle'
+          cache-dependency-path: |
+            **/*.gradle*
+            gradle/libs.versions.toml
+            gradle/wrapper/gradle-wrapper.properties
 
       - name: Authenticate to Google Cloud
         id: auth

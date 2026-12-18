@@ -23,7 +23,7 @@ on:
         required: false
 
 env:
-  SONAR_TARGETS: ${{ secrets.SONAR_TOKEN && format('jacocoTestReport sonar -Dsonar.token={0}', secrets.SONAR_TOKEN) || '' }}
+  #SONAR_TARGETS: ${{ secrets.SONAR_TOKEN && format('jacocoTestReport sonar -Dsonar.token={0}', secrets.SONAR_TOKEN) || '' }}
 
 jobs:
   build-with-gradle:
@@ -91,6 +91,6 @@ jobs:
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v2.4.1
         with:
           files: |
-            ./konsoll/build/libs/kostra-kontrollprogram-${{github.ref_name}}-all.jar
+            ./cli/build/libs/kostra-kontrollprogram-${{github.ref_name}}-all.jar
             ./web/build/libs/kostra-kontrollprogram-web-${{github.ref_name}}-all.jar
 

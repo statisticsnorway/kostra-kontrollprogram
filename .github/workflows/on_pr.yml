@@ -24,18 +24,11 @@ jobs:
         with:
           java-version: '25'
           distribution: 'temurin'
-
-      - name: Set up PR caching for Gradle and Maven
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-            ~/.m2/repository
-          key: gradle-pr-${{ github.event.pull_request.number }}-${{ hashFiles('**/*.gradle*', '**/gradle/libs.versions.toml', '**/gradle-wrapper.properties') }}
-          restore-keys: |
-            gradle-pr-${{ github.event.pull_request.number }}-
-            gradle-main-
+          cache: 'gradle'
+          cache-dependency-path: |
+            **/*.gradle*
+            gradle/libs.versions.toml
+            gradle/wrapper/gradle-wrapper.properties
 
       - name: Authenticate to Google Cloud
         id: auth
@@ -60,7 +53,7 @@ jobs:
         uses: nais/docker-build-push@3e42fae6ac1ea2bd479af6e343f711cc0a47f6ef
         with:
           team: dftjen
-          docker_context: ./web-api
+          docker_context: ./web
           pull: false
           image_suffix: "web"
           tag: |

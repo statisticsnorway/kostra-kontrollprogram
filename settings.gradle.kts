@@ -1,20 +1,15 @@
-rootProject.name = "kostra-kontrollprogram-parent"
+rootProject.name = "kostra-kontrollprogram"
 
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
-include("kostra-kontrollprogram")
-project(":kostra-kontrollprogram").projectDir = file("konsoll")
+include("cli")
 
-include("kostra-kontroller")
-project(":kostra-kontroller").projectDir = file("kontroller")
+include("kontroller")
 
-include("kostra-kontrollprogram-web")
-project(":kostra-kontrollprogram-web").projectDir = file("web")
+include("web-api")
 
-include("kostra-kontrollprogram-web-frontend")
-project(":kostra-kontrollprogram-web-frontend").projectDir = file("web-frontend")
+include("web-frontend")
 
 include("altinn-api")
-project(":altinn-api").projectDir = file("altinn-api")

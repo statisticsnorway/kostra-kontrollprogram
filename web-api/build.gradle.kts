@@ -24,7 +24,7 @@ dependencies {
     implementation(libs.logback.classic)
     implementation(libs.swagger.annotations)
 
-    implementation(project(":kostra-kontroller"))
+    implementation(project(":kontroller"))
 
     runtimeOnly("org.yaml:snakeyaml")
     runtimeOnly("io.micronaut:micronaut-jackson-databind")
@@ -49,14 +49,21 @@ tasks.test {
     jvmArgs?.add("-Dkotest.framework.config.fqn=no.ssb.kostra.web.ProjectConfig")
 }
 
+tasks.shadowJar {
+    archiveBaseName.set("kostra-kontrollprogram-web")
+    archiveClassifier.set("all")
+    archiveVersion.set("")
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+}
+
 tasks.register<Copy>("processFrontendResources") {
     val backendTargetDir = project.layout.buildDirectory.dir("resources/main/static")
     val frontendBuildDir =
-        project(":kostra-kontrollprogram-web-frontend").layout.projectDirectory.dir("dist")
+        project(":web-frontend").layout.projectDirectory.dir("dist")
 
     group = "Frontend"
     description = "Process frontend resources"
-    dependsOn(":kostra-kontrollprogram-web-frontend:assembleFrontend")
+    dependsOn(":web-frontend:assembleFrontend")
 
     from(frontendBuildDir)
     into(backendTargetDir)

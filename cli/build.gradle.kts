@@ -6,7 +6,7 @@ plugins {
 }
 
 dependencies {
-    implementation(project(":kostra-kontroller"))
+    implementation(project(":kontroller"))
     implementation(libs.picocli)
     runtimeOnly(libs.logback.classic)
 }
@@ -14,4 +14,11 @@ dependencies {
 tasks.test {
     @Suppress("UNNECESSARY_SAFE_CALL")
     jvmArgs?.add("-Dkotest.framework.config.fqn=no.ssb.kostra.program.ProjectConfig")
+}
+
+tasks.shadowJar {
+    archiveBaseName.set("kostra-kontrollprogram")
+    archiveClassifier.set("all")
+    archiveVersion.set("")
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
 }

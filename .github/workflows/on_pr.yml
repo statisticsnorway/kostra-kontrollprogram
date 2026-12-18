@@ -60,7 +60,7 @@ jobs:
         uses: nais/docker-build-push@3e42fae6ac1ea2bd479af6e343f711cc0a47f6ef
         with:
           team: dftjen
-          docker_context: ./web
+          docker_context: ./web-api
           pull: false
           image_suffix: "web"
           tag: |

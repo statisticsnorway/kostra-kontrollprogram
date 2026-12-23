@@ -67,7 +67,7 @@ jobs:
 
       - name: Authenticate to Google Cloud
         id: auth
-        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
         with:
           token_format: access_token
           workload_identity_provider: "projects/${{ secrets.GAR_PROJECT_NUMBER }}/locations/global/workloadIdentityPools/gh-actions/providers/gh-actions"
@@ -85,7 +85,7 @@ jobs:
 
       - name: Kostra Kontrollprogram Web - Build Docker image
         id: docker-build-web
-        uses: nais/docker-build-push@3e42fae6ac1ea2bd479af6e343f711cc0a47f6ef
+        uses: nais/docker-build-push@2cbd64fdee88210aa12d6e871b4672f036a55ee7
         with:
           team: dftjen
           docker_context: ./web
@@ -107,7 +107,7 @@ jobs:
 
       - name: Kostra Kontrollprogram Altinn API - Build Docker image
         id: docker-build-altinn-api
-        uses: nais/docker-build-push@3e42fae6ac1ea2bd479af6e343f711cc0a47f6ef
+        uses: nais/docker-build-push@2cbd64fdee88210aa12d6e871b4672f036a55ee7
         with:
           team: dftjen
           docker_context: ./altinn-api
